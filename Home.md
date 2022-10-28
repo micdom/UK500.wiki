@@ -10,3 +10,28 @@ cd SCRIPTS/
 . ./make_nemo.sh
 . ./make_tools_wad.sh
 cp /work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/coordinates_AMM15.nc ../DOWNLOADS/
+```
+
+Modify the grid domain
+```
+vi ../BUILD_CFG/DOMAIN/namelist.input_UK500
+```
+```
+&nesting
+    imin = 570
+    imax = 1050
+    jmin = 120
+    jmax = 1200
+    rho  = 3
+    rhot = 3
+    bathy_update = false
+/
+```
+Then run
+. ./make_coordinates_from_parent.sh 
+```
+NOTE: I has to comment some lines in 
+`/work/n01/n01/micdom/UK500/BUILD_EXE/NEMO/4.0.6/tools/NESTING/src/agrif_create_coordinates.f90`
+because it was giving segmentation fault
+
+
