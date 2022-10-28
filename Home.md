@@ -28,8 +28,10 @@ vi ../BUILD_CFG/DOMAIN/namelist.input_UK500
 /
 ```
 Then run
-. ./make_coordinates_from_parent.sh 
-```
+
+`. ./make_coordinates_from_parent.sh `
+
+
 NOTE: I has to comment some lines in 
 `/work/n01/n01/micdom/UK500/BUILD_EXE/NEMO/4.0.6/tools/NESTING/src/agrif_create_coordinates.f90`
 because it was giving segmentation fault
