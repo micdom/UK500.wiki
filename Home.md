@@ -1,4 +1,4 @@
-Welcome to the UK500 wiki!
+**Welcome to the UK500 wiki!**
 
 ```
 git clone https://github.com/micdom/UK500
@@ -12,7 +12,7 @@ cd SCRIPTS/
 cp /work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/coordinates_AMM15.nc ../DOWNLOADS/
 ```
 
-Modify the grid domain
+**Modify the grid domain**
 ```
 vi ../BUILD_CFG/DOMAIN/namelist.input_UK500
 ```
@@ -42,7 +42,7 @@ I changed the creation of the netcdf to NETCDF4 in
 but it does not seem to solve the segmentation fault in this case, so the hacked agrif_create_coordinates.f90 file is still needed.
 
 
-Make the bathymetry file
+**Make the bathymetry file**
 
 I have downloaded the 4 EMODNET tiles covering the UK domain from the EMODNET website, I've chosen the asciii file referenced to MSL (EMODNET does now the conversion from LAT to MSL):
 E4_MSL_2020.asc,D4_MSL_2020.asc, E3_MSL_2020.asc, D3_MSL_2020.asc
