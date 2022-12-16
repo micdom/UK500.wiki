@@ -39,5 +39,5 @@ because it was giving segmentation fault
 I changed the creation of the netcdf to NETCDF4 in 
 `/work/n01/n01/micdom/UK500/BUILD_EXE/NEMO/4.0.6/tools/NESTING/src/agrif_interpolation.f90`
 `/work/n01/n01/micdom/UK500/BUILD_EXE/NEMO/4.0.6/tools/NESTING/src/agrif_readwrite.f90`
-but it does not seem to solve the segmentation fault in this case, so still needs to use the hacked agrif_create_coordinates.f90 file
+but it does not seem to solve the segmentation fault in this case, so the hacked agrif_create_coordinates.f90 file is still needed.
 
