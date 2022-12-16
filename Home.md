@@ -48,8 +48,11 @@ I have downloaded the 4 EMODNET tiles covering the UK domain from the EMODNET we
 E4_MSL_2020.asc,D4_MSL_2020.asc, E3_MSL_2020.asc, D3_MSL_2020.asc
 
 I've stitched the tiles together using Matlab and the file I get the bathymetry is negative at sea, positive on land, nan/9999 where undefined.
+
 I've transferred to ARCHER2 and changed to positive at sea, negative on land, and -9999 where undefined.
-In $DOMAIN
+
+In `$DOMAIN`
+
 `ncflint --fix_rec_crd -w -1.0,0.0 emodnet_in.nc emodnet_in.nc`
 
 NOTE: Bathymetry generation, I'm temporary back to the Severn domain, to try to generate the small bathymetry from the large EMODNET bathymetry file
@@ -63,8 +66,9 @@ Scripts modified are:
 ` scripinterp_mod.F90.orig`
 ` scripshape.F90`
 
-The AGRIF tools are now run on the serial queue, go to SCRIPTS:
-sbatch submitagriftools_emodnet.slurm
+The AGRIF tools are now run on the serial queue, go to `SCRIPTS`:
+
+`sbatch submitagriftools_emodnet.slurm`
 
 
 
