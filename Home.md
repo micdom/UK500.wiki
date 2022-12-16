@@ -41,3 +41,18 @@ I changed the creation of the netcdf to NETCDF4 in
 `/work/n01/n01/micdom/UK500/BUILD_EXE/NEMO/4.0.6/tools/NESTING/src/agrif_readwrite.f90`
 but it does not seem to solve the segmentation fault in this case, so the hacked agrif_create_coordinates.f90 file is still needed.
 
+
+stitch emodnet with matlab big file
+
+NOTE: Bathymetry generation, I'm temporary back to the Severn domain, to try to generate the small bathymetry from the large EMODNET bathymetry file
+ NETCFD4
+ scripinterp_mod.F90
+ scripgrid_mod.F90
+ scripshape.F90.orig
+ remap_write.f90
+ scripinterp_mod.F90.orig
+ scripshape.F90
+
+run the generation on the queue and not interactively
+
+
