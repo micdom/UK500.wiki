@@ -54,6 +54,7 @@ I've transferred to ARCHER2 and changed to positive at sea, negative on land, an
 In `$DOMAIN`
 
 `ncflint --fix_rec_crd -w -1.0,0.0 emodnet_in.nc emodnet_in.nc`
+[to be checked this step] ncflint --fix_rec_crd -w -1.0,0.0 bathy_meter.nc bathy_meter.nc tmp.nc
 
 NOTE: Bathymetry generation, I'm temporary back to the Severn domain, to try to generate the small bathymetry from the large EMODNET bathymetry file
 I've changed all the nf_create and nf90_create to generate NETCDF4.
