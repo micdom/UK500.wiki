@@ -42,7 +42,14 @@ I changed the creation of the netcdf to NETCDF4 in
 but it does not seem to solve the segmentation fault in this case, so the hacked agrif_create_coordinates.f90 file is still needed.
 
 
-stitch emodnet with matlab big file
+Make the bathymetry file
+
+I have downloaded the 4 EMODNET tiles covering the UK domain from the EMODNET website, I've chosen the asciii file referenced to MSL (EMODNET does now the conversion from LAT to MSL).
+
+E4_MSL_2020.asc,D4_MSL_2020.asc, E3_MSL_2020.asc, D3_MSL_2020.asc
+
+I've stiched the tiles together using Matlab
+
 
 NOTE: Bathymetry generation, I'm temporary back to the Severn domain, to try to generate the small bathymetry from the large EMODNET bathymetry file
  NETCFD4
