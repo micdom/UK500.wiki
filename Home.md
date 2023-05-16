@@ -58,13 +58,11 @@ I've saved the bathymetry in a netcdf (`bathy_meter9999.nc`) and transferred to 
 
 On ARCHER2, In `$DOMAIN` I changed the bathy to positive at sea, negative on land, and -9999 where undefined.
 
-``
+```
 ncflint --fix_rec_crd -w -1.0,0.0 bathy_meter9999.nc bathy_meter9999.nc tmp.nc
-
 mv tmp.nc bathy_meter.nc
-
 rm tmp1.nc
-``
+```
 
 NOTE: I've tried to use the AGRIF tools, but without success. The bathymetry file was too big, AGRIF scripts can be run only in serial and it was exceeding the permitted time on ARCHER2. I did some changes to the AGRIF subroutines to be able to handle big netcdf files. 
 
