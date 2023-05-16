@@ -79,5 +79,28 @@ The AGRIF tools are now run on the serial queue, go to `SCRIPTS`:
 
 `sbatch submitagriftools_emodnet.slurm`
 
+** Make the domain configuration file **
+
+Finally generate the ```domain_cfg.nc``` file using the `coordinates.nc`, `bathy_meter.nc`. This is done in the tools directory using ``make_domain_cfg.sh`` script in the SCRIPTS directory. The tools used are the DOMAINcfg and REBUILD_NEMO tools. The DOMAINcfg tool is submitted as a slurm job.
+
+If making changes to the configuration, these are controlled by the namelist_cfg file. In this configuration, it is ```$DOMAIN/"$REPO"_s-sig_DOMAINcfg_namelist_cfg```, as per ```$WDIR/SCRIPTS/make_domain_cfg.sh```. Ensure this has the appropriate parameters and number of lat,lon,depth levels etc set.
+
+For example the lateral size of the domain can be extracted from `bathy_meter.nc` using `ncdump -h bathy_meter.nc`, then namelist can be edited accordingly e.g.: for the UK500 domain
+
+```
+vi namelist_cfg
+   ...
+   jpidta      =     1443   !  1st lateral dimension ( >= jpi )
+   jpjdta      =     3243   !  2nd    "         "    ( >= jpj )
+   jpkdta      =      31   !  number of levels      ( >= jpk )
+   ...
+```
+
+When ready, run:
+```
+cd SCRIPTS
+. ./make_domain_cfg.sh
+```
+creating ``$DOMAIN/domain_cfg.nc``
 
 
