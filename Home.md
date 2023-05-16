@@ -60,7 +60,9 @@ On ARCHER2, In `$DOMAIN` I changed the bathy to positive at sea, negative on lan
 
 ``
 ncflint --fix_rec_crd -w -1.0,0.0 bathy_meter9999.nc bathy_meter9999.nc tmp.nc
+
 mv tmp.nc bathy_meter.nc
+
 rm tmp1.nc
 ``
 
