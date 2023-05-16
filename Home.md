@@ -57,7 +57,7 @@ In `$DOMAIN`
 `ncflint --fix_rec_crd -w -1.0,0.0 emodnet_in.nc emodnet_in.nc`
 [to be checked this step] ncflint --fix_rec_crd -w -1.0,0.0 bathy_meter.nc bathy_meter.nc tmp.nc
 
-NOTE: I've tried to use the AGRIF tools, but without success, the file was too big and scripts can be run only in serial and it was exceeding the permitted time on ARCHER2. I did some changes to the AGRIF subroutines to be able to handle big netcdf files. 
+NOTE: I've tried to use the AGRIF tools, but without success. The bathymetry file was too big, AGRIF scripts can be run only in serial and it was exceeding the permitted time on ARCHER2. I did some changes to the AGRIF subroutines to be able to handle big netcdf files. 
 
 I've changed all the nf_create and nf90_create to generate NETCDF4.
 `/work/n01/n01/micdom/SEVERN-SWOT/BUILD_EXE/NEMO/4.0.6/tools/WEIGHTS/src`
