@@ -101,7 +101,7 @@ When ready, run:
 cd SCRIPTS
 . ./make_domain_cfg.sh
 ```
-For the UK500 domain this scripts run the domain decomposition in parallel on 128 processors, the tiles are then rebuilt together to create `domain_cfg.nc`, last step is to copy it in  ``$DOMAIN``.
+For the UK500 domain this script runs the domain decomposition in parallel on 128 processors, the tiles are then rebuilt together to create `domain_cfg.nc`, last step is to copy it in  ``$DOMAIN``.
 
 
 
