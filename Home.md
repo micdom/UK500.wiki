@@ -52,7 +52,7 @@ I've interpolated the bathymetry using `griddedInterpolant` function.
 Isolated wet cells, unconnected narrow channels have been removed using the `remove_lake` function available from the https://github.com/NOAA-EMC/gridgen
 software package, created for generating grids for WAVEWATCH III. 
 
-I've transferred to ARCHER2 and changed to positive at sea, negative on land, and -9999 where undefined.
+I've saved the bathymetry in a netcdf and transferred to ARCHER2 and changed to positive at sea, negative on land, and -9999 where undefined.
 
 In `$DOMAIN`
 
