@@ -79,7 +79,7 @@ The AGRIF tools are now run on the serial queue, go to `SCRIPTS`:
 
 `sbatch submitagriftools_emodnet.slurm`
 
-** Make the domain configuration file **
+**Make the domain configuration file**
 
 Finally generate the ```domain_cfg.nc``` file using the `coordinates.nc`, `bathy_meter.nc`. This is done in the tools directory using ``make_domain_cfg.sh`` script in the SCRIPTS directory. The tools used are the DOMAINcfg and REBUILD_NEMO tools. The DOMAINcfg tool is submitted as a slurm job.
 
@@ -103,7 +103,7 @@ cd SCRIPTS
 ```
 For the UK500 domain this script runs the domain decomposition in parallel on 128 processors, the tiles are then rebuilt together to create `domain_cfg.nc`, last step is to copy it in  ``$DOMAIN``.
 
-** Run unforced **
+**Run unforced**
 
 In this experiment an unforced ocean is initialised from rest. It is initialised with constant density. Any velocities that are generated are the result of model errors. These can be either i) genuine code bugs (hopefully zero), or ii) numerical errors. This can be a useful check that things are working as expected.
 
