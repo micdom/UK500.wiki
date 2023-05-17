@@ -111,9 +111,7 @@ The model can be initialised with constant density either by prescribing it as a
 
 `export CONFIG=NEMOconstTS # NEMO exec with hardwired constant T,S` 
 
-Then compile NEMO (this was already done in Step 1 so need not be repeated). It will select and compile with a prescribed stratification given in `$NEMO/cfgs/$CONFIG/MY_SRC/usrdef_istate.F90`
-
-First set paths if not already done ```. ./make_paths.sh```
+It will select and compile with a prescribed stratification given in `$NEMO/cfgs/$CONFIG/MY_SRC/usrdef_istate.F90`. This has been done already during compilation. 
 
 Go to the experiment folder ```cd /RUN_DIRECTORIES/EXP_unforced_constTS```
 
