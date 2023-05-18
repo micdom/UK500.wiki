@@ -134,7 +134,7 @@ import numpy as np
 dset = netCDF4.Dataset('bdy_mask.nc','a')
 [ny,nx] = np.shape(dset.variables['mask'][:])
 for i in range(ny):
-  if dset.variables['mask'][i,0] == 1:
+  if dset.variables['mask'][i,1] == 1:
     dset.variables['mask'][i,0] = -1
   else:
     dset.variables['mask'][i,0] = 0
