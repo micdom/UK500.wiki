@@ -129,7 +129,7 @@ NB the ``run_unforced_constTS.sh`` script assumes you can submit jobs to the ``n
 
 Be efficient with HPC resource: see [notes on processor decomposition](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/notes-on-processor-decomposition)
 
-** Make tidal boundaries ** 
+**Make tidal boundaries** 
 
 We make the open ocean boundary conditions using the PyNEMO tool. Tidal boundary files contains tidal harmonics, that are used by NEMO to generate tidal elevation on-the-fly. In this workflow we use the [FES2014](http://www.aviso.altimetry.fr/en/data/products/auxiliary-products/global-tide-fes.html) tidal products.
 
