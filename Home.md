@@ -128,6 +128,9 @@ Run the experiment from ```SCRIPTS``` folder
 NB the ``run_unforced_constTS.sh`` script assumes you can submit jobs to the ``n01-CHAMFER`` ARCHER2 account. Edit ``submit.slurm`` accordingly.
 
 Be efficient with HPC resource: see [notes on processor decomposition](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/notes-on-processor-decomposition)
+
+** Make tidal boundaries ** 
+Create a bdy_msk
 ```
 import netCDF4
 import numpy as np
@@ -140,19 +143,19 @@ for i in range(ny):
     dset.variables['mask'][i,0] = 0
 
 for i in range(nx):
-  if dset.variables['mask'][0,i] == 1:
+  if dset.variables['mask'][1,i] == 1:
     dset.variables['mask'][0,i] = -1
   else:
     dset.variables['mask'][0,i] = 0
 
 for i in range(ny):
-  if dset.variables['mask'][i,nx-1] == 1:
+  if dset.variables['mask'][i,nx-2] == 1:
     dset.variables['mask'][i,nx-1] = -1
   else:
     dset.variables['mask'][i,nx-1] = 0
 
 for i in range(nx):
-  if dset.variables['mask'][ny-1,i] == 1:
+  if dset.variables['mask'][ny-2,i] == 1:
     dset.variables['mask'][ny-1,i] = -1
   else:
     dset.variables['mask'][ny-1,i] = 0
