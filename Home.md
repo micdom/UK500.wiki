@@ -150,11 +150,11 @@ part of the active domain.
 PyNEMO looks for the interface between -1 and 1 to generate boundary forcings. Get a
 template from domain_cfg.nc and then modify as desired around the boundary.
 
-Made the entire boundary "land=0", except for the wet bits along the southern boundary
+Make the entire boundary "land=0", except for the wet bits along the southern boundary
 which are "mask=-1"::
 
 ```
-  cd /work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/DOMAIN/
+  cd /work/n01/n01/$USER/UK500/BUILD_CFG/DOMAIN/
   module load nco
   rm -f bdy_mask.nc tmp[12].nc
   ncks -v top_level domain_cfg_$REPO.nc tmp1.nc
