@@ -128,5 +128,39 @@ Run the experiment from ```SCRIPTS``` folder
 NB the ``run_unforced_constTS.sh`` script assumes you can submit jobs to the ``n01-CHAMFER`` ARCHER2 account. Edit ``submit.slurm`` accordingly.
 
 Be efficient with HPC resource: see [notes on processor decomposition](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/notes-on-processor-decomposition)
+```
+import netCDF4
+import numpy as np
+dset = netCDF4.Dataset('bdy_mask.nc','a')
+[ny,nx] = np.shape(dset.variables['mask'][:])
+for i in range(ny):
+  if dset.variables['mask'][i,0] == 1:
+    dset.variables['mask'][i,0] = -1
+  else:
+    dset.variables['mask'][i,0] = 0
+for i in range(nx):
+  if dset.variables['mask'][0,i] == 1:
+    dset.variables['mask'][0,i] = -1
+  else:
+    dset.variables['mask'][0,i] = 0
+```
 
+#dset.variables['mask'][248::,0:20] = 0 # Mask out rogue 'lake'.
+dset.close()
+exit()
+for i in range(ny):
+...if dset.variables['mask'][i,0] == 1:
+...dset.variables['mask'][i,0] = -1
+...else:
+...dset.variables['mask'][i,0] = 0
+for i in range(nx):
+...if dset.variables['mask'][0,i] == 1:
+...dset.variables['mask'][0,i] = -1
+...else:
+...dset.variables['mask'][0,i] = 0
+for i in range(ny):
+...if dset.variables['mask'][i,nx-1] == 1:
+...dset.variables['mask'][i,nx-1] = -1
+...else:
+...dset.variables['mask'][i,nx-1] = 0
 
