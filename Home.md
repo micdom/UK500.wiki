@@ -156,6 +156,7 @@ for i in range(nx):
     dset.variables['mask'][ny-1,i] = -1
   else:
     dset.variables['mask'][ny-1,i] = 0
+
 dset.close()
 exit()
 ```
