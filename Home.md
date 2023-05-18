@@ -144,24 +144,18 @@ for i in range(nx):
     dset.variables['mask'][0,i] = -1
   else:
     dset.variables['mask'][0,i] = 0
-```
 
-#dset.variables['mask'][248::,0:20] = 0 # Mask out rogue 'lake'.
+for i in range(ny):
+  if dset.variables['mask'][i,nx-1] == 1:
+    dset.variables['mask'][i,nx-1] = -1
+  else:
+    dset.variables['mask'][i,nx-1] = 0
+
+for i in range(nx):
+  if dset.variables['mask'][ny-1,i] == 1:
+    dset.variables['mask'][ny-1,i] = -1
+  else:
+    dset.variables['mask'][ny-1,i] = 0
 dset.close()
 exit()
-for i in range(ny):
-...if dset.variables['mask'][i,0] == 1:
-...dset.variables['mask'][i,0] = -1
-...else:
-...dset.variables['mask'][i,0] = 0
-for i in range(nx):
-...if dset.variables['mask'][0,i] == 1:
-...dset.variables['mask'][0,i] = -1
-...else:
-...dset.variables['mask'][0,i] = 0
-for i in range(ny):
-...if dset.variables['mask'][i,nx-1] == 1:
-...dset.variables['mask'][i,nx-1] = -1
-...else:
-...dset.variables['mask'][i,nx-1] = 0
-
+```
