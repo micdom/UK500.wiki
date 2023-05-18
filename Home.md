@@ -138,6 +138,7 @@ for i in range(ny):
     dset.variables['mask'][i,0] = -1
   else:
     dset.variables['mask'][i,0] = 0
+
 for i in range(nx):
   if dset.variables['mask'][0,i] == 1:
     dset.variables['mask'][0,i] = -1
