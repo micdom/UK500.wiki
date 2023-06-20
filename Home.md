@@ -47,8 +47,8 @@ but it does not seem to solve the segmentation fault in this case, so the hacked
 I have downloaded the 6 EMODNET tiles covering the UK domain from the EMODNET website, I've chosen the ascii file referenced to MSL (EMODNET does now the conversion from LAT to MSL):
 E5_MSL_2020.asc,D5_MSL_2020.asc, E4_MSL_2020.asc,D4_MSL_2020.asc, E3_MSL_2020.asc, D3_MSL_2020.asc
 
-I've stitched the tiles together using Matlab, the bathymetry is negative at sea, positive on land, nan/9999 where undefined.
-I've interpolated the bathymetry using `griddedInterpolant` function. 
+I've stitched the tiles together using Matlab (there are 4 points of overlap in both directions in the tiles!), the bathymetry is negative at sea, positive on land, nan/9999 where undefined.
+I've interpolated the bathymetry using `griddata` function. 
 Isolated wet cells, unconnected narrow channels have been removed using the `remove_lake` function available from the https://github.com/NOAA-EMC/gridgen
 software package, created for generating grids for WAVEWATCH III. 
 
