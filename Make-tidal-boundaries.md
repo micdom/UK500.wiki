@@ -65,7 +65,7 @@ In this case study, we use the Atlantic - European North West Shelf - Ocean Phys
 For NOC users, in `/work/n01/n01/micdom/CMEMS_AMM15` there are `CMEMS_subdomain_coordinates.nc` and `CMEMS_subdomain_mask.nc`, copy or link them:  
 
 ```
-cd /work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES
+cd /work/n01/n01/$USER/UK500/BUILD_CFG/OPEN_BOUNDARIES
 ln -s /work/n01/n01/micdom/CMEMS_AMM15/CMEMS_subdomain_coordinates.nc CMEMS_subdomain_coordinates.nc
 ln -s /work/n01/n01/micdom/CMEMS_AMM15/CMEMS_subdomain_mask.nc CMEMS_subdomain_mask.nc
 ln -s ../DOMAIN/domain_cfg_SEVERN-SWOT.nc domain_cfg.nc
@@ -177,13 +177,13 @@ If the number of constituents to be created is more than two, is advisable to ru
 #SBATCH --time=00:10:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=3
-#SBATCH --account=n01-ACCORD
+#SBATCH --account=n01-CHAMFER
 #SBATCH --partition=serial
 #SBATCH --qos=serial
 
 source ~/.bashrc
 conda activate pynemo
-cd /work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/
+cd /work/n01/n01/$USER/UK500/BUILD_CFG/OPEN_BOUNDARIES/
 pynemo -s namelist_FES14.bdy
 ~                                  
 ```
@@ -199,16 +199,16 @@ Rename and move files (names are not quite what will be expected `*grid_[UVT].nc
 for var in M2 S2 O1 K1 K2 N2 L2 NU2 M4 MS4 Q1 P1 S1 2N2 MU2 #edit the the constituents
 do
  echo $var
-        mv 'OUTPUT/SEVERN_FES14_bdytide_FES2014_'$var'_grd_U.nc' 'OUTPUT/SEVERN_FES14_bdytide_'$var'_grid_U.nc'
-        mv 'OUTPUT/SEVERN_FES14_bdytide_FES2014_'$var'_grd_V.nc' 'OUTPUT/SEVERN_FES14_bdytide_'$var'_grid_V.nc'
-        mv 'OUTPUT/SEVERN_FES14_bdytide_FES2014_'$var'_grd_Z.nc' 'OUTPUT/SEVERN_FES14_bdytide_'$var'_grid_T.nc'
+        mv 'OUTPUT/UK500_FES14_bdytide_FES2014_'$var'_grd_U.nc' 'OUTPUT/UK500_FES14_bdytide_'$var'_grid_U.nc'
+        mv 'OUTPUT/UK500_FES14_bdytide_FES2014_'$var'_grd_V.nc' 'OUTPUT/UK500_FES14_bdytide_'$var'_grid_V.nc'
+        mv 'OUTPUT/UK500_FES14_bdytide_FES2014_'$var'_grd_Z.nc' 'OUTPUT/UK500_FES14_bdytide_'$var'_grid_T.nc'
 
 
 done
 ```
 
 ```
-mkdir /work/n01/n01/$USER/SEVERN-SWOT/INPUTS/TIDES/
-cp OUTPUT/SEVERN_FES14_bdy* /work/n01/n01/$USER/SEVERN-SWOT/INPUTS/TIDES/.
-cp OUTPUT/coordinates.bdy.nc /work/n01/n01/$USER/SEVERN-SWOT/INPUTS/OBC/.
+mkdir /work/n01/n01/$USER/UK500/INPUTS/TIDES/
+cp OUTPUT/UK500_FES14_bdy* /work/n01/n01/$USER/UK500/INPUTS/TIDES/.
+cp OUTPUT/coordinates.bdy.nc /work/n01/n01/$USER/UK500/INPUTS/OBC/.
 ```
