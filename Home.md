@@ -48,8 +48,8 @@ I have downloaded the 6 EMODNET tiles covering the UK domain from the EMODNET we
 E5_MSL_2020.asc,D5_MSL_2020.asc, E4_MSL_2020.asc,D4_MSL_2020.asc, E3_MSL_2020.asc, D3_MSL_2020.asc
 
 I've stitched the tiles together using Matlab (there are 4 points of overlap in both directions in the tiles!), the bathymetry is negative at sea, positive on land, nan/9999 where undefined.
-I've interpolated the bathymetry using `griddata` function. 
-Isolated wet cells, unconnected narrow channels have been removed using the `remove_lake` function available from the https://github.com/NOAA-EMC/gridgen
+I've interpolated the bathymetry using `griddata or griddedInterpolant` function. 
+Isolated wet cells, unconnected narrow channels and lakes have been removed using the `remove_lake` function available from the https://github.com/NOAA-EMC/gridgen
 software package, created for generating grids for WAVEWATCH III. 
 
 I've saved the bathymetry in a netcdf (`bathy_meter9999.nc`) and transferred to ARCHER2:
@@ -59,6 +59,8 @@ I've saved the bathymetry in a netcdf (`bathy_meter9999.nc`) and transferred to 
 On ARCHER2, In `$DOMAIN` I changed the bathy to positive at sea, negative on land, and -9999 where undefined.
 
 ```
+module load load-epcc-module
+module load nco/5.1.6
 ncflint --fix_rec_crd -w -1.0,0.0 bathy_meter9999.nc bathy_meter9999.nc tmp.nc
 mv tmp.nc bathy_meter.nc
 ```
