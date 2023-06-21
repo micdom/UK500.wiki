@@ -212,3 +212,40 @@ mkdir /work/n01/n01/$USER/UK500/INPUTS/TIDES/
 cp OUTPUT/UK500_FES14_bdy* /work/n01/n01/$USER/UK500/INPUTS/TIDES/.
 cp OUTPUT/coordinates.bdy.nc /work/n01/n01/$USER/UK500/INPUTS/OBC/.
 ```
+
+### 6) Run tide only
+* Go in the `RUN_DIRECTORIES/EXP_barotropicTide` and modify start date & duration of the run and tidal constituents in `namelist_cfg`
+
+```
+   nn_it000    =  1 !   first time step
+   nn_itend    =  8640 !   last  time step
+   nn_date0    =  20000101   
+```
+
+```
+   clname(1)='M2'
+   clname(2)='S2'
+   clname(3)= 'N2'
+   clname(4)= 'O1'
+   clname(5)= 'K1'
+   clname(6)= 'K2'
+   clname(7)= 'L2'
+   clname(8)= 'NU2'
+   clname(9)= 'M4'
+   clname(10)= 'MS4'
+   clname(11)= 'Q1'
+   clname(12)= 'P1'
+```
+
+* Go in the `SCRIPTS` folder
+
+* First set paths if not already done `. ./make_paths.sh`
+
+* then run `. ./run_barotropicTide.sh`
+
+If running with wetting & drying (read [here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/13.-Setting-up-wetting-&-drying) first): 
+* Go in the `RUN_DIRECTORIES/EXP_barotropicTide_WAD` and modify the `namelist_cfg` as above 
+* To run go in `SCRIPTS`
+```
+. ./run_barotropicTide_WAD.sh
+```
