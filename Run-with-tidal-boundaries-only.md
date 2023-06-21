@@ -41,7 +41,7 @@ python
 Then
 
 
-Create a bdy_msk
+Create  `bdy_mask.nc`
 ```
 import netCDF4
 import numpy as np
