@@ -75,9 +75,11 @@ dset.close()
 exit()
 ```
 
+### 4) Masks for irregular boundaries domain
 
+WRITE
 
-### 3) Prepare PyNEMO files
+### 4) Prepare PyNEMO files
 
 
 The ``namelist*.bdy`` drives PyNEMO and has input files which point to the data sources `sn_src_hgr`, `sn_src_zgr`, `sn_src_msk`. These source files are the parent files for the (non-harmonic) time varying boundaries. Even if only tides are being generated these need to be specified and real because their presence is checked before running the tide bit of code.
