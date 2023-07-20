@@ -19,8 +19,8 @@ vi ../BUILD_CFG/DOMAIN/namelist.input_UK500
 ```
 &nesting
     imin = 570
-    imax = 1050
-    jmin = 120
+    imax = 1125
+    jmin = 220
     jmax = 1200
     rho  = 3
     rhot = 3
