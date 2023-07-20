@@ -77,7 +77,8 @@ exit()
 
 ### 4) Masks for irregular boundaries domain
 
-WRITE
+Transfer the bdy_mask.nc mask back to the livljobs server. 
+
 
 ### 4) Prepare PyNEMO files
 
