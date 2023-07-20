@@ -92,8 +92,8 @@ For example the lateral size of the domain can be extracted from `bathy_meter.nc
 ```
 vi namelist_cfg
    ...
-   jpidta      =     1443   !  1st lateral dimension ( >= jpi )
-   jpjdta      =     3243   !  2nd    "         "    ( >= jpj )
+   jpidta      =     1668   !  1st lateral dimension ( >= jpi )
+   jpjdta      =     2943   !  2nd    "         "    ( >= jpj )
    jpkdta      =      31   !  number of levels      ( >= jpk )
    ...
 ```
