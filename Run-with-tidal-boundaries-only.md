@@ -276,6 +276,13 @@ cp OUTPUT/coordinates.bdy.nc /work/n01/n01/$USER/UK500/INPUTS/OBC/.
 
 * then run `. ./run_barotropicTide.sh`
 
+* if running with irregular boundaries check the `namelist_cfg` has:
+
+``
+    ln_mask_file   = .true.                 !  =T : read mask from file
+    cn_mask_file   = 'nemo_mask.nc'                      !  name of mask file (if ln_mask_file=.TRUE.)
+``
+
 If running with wetting & drying (read [here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/13.-Setting-up-wetting-&-drying) first): 
 * Go in the `RUN_DIRECTORIES/EXP_barotropicTide_WAD` and modify the `namelist_cfg` as above 
 * To run go in `SCRIPTS`
