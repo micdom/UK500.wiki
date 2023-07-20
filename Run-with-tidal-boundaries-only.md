@@ -75,7 +75,7 @@ dset.close()
 exit()
 ```
 
-### 4) Masks for irregular boundaries domain
+### 3) Masks for irregular boundaries domain
 
 Transfer the `bdy_mask.nc` mask back to the livljobs server. 
 I've used MATLAB to create a new `bdy_mask.nc` where deeper/unwanted areas are masked as -1. This is used by PyNEMO.
