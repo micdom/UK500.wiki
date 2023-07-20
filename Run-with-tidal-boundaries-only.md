@@ -78,8 +78,10 @@ exit()
 ### 3) Masks for irregular boundaries domain
 
 Transfer the `bdy_mask.nc` mask back to the livljobs server. 
-I've used MATLAB to create a new `bdy_mask.nc` where deeper/unwanted areas are masked as -1. This is used by PyNEMO.
-I've created an additional file `nemo_mask.nc` where ocean is 0 and land and deeper/unwated parts of the domain are both set to 1. This is used by NEMO at runtime.
+
+I've used MATLAB to modyfy `bdy_mask.nc` to mask the deeper/unwanted areas with -1. This is used by PyNEMO.
+
+I've created an additional file `nemo_mask.nc` where ocean is 0 and land and deeper/unwanted parts of the domain are both set to 1. This is used by NEMO at runtime.
 
 Transfer back the two mask files in the `$DOMAIN` folder. NEMO strictly wants the variable in the mask to be called bdy_mask (rename it if it is not the case).
 
