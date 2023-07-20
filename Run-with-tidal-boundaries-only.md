@@ -79,13 +79,13 @@ exit()
 
 Transfer the `bdy_mask.nc` mask back to the livljobs server. 
 
-I've used MATLAB to modyfy `bdy_mask.nc` to mask the deeper/unwanted areas with -1. This is used by PyNEMO.
+I've used MATLAB to modyfy `bdy_mask.nc` to mask the deeper/unwanted areas with -1 (ocean is 1, land is 0, boundaries are -1). This is used by PyNEMO.
 
-I've created an additional file `nemo_mask.nc` where ocean is 0 and land and deeper/unwanted parts of the domain are both set to 1. This is used by NEMO at runtime.
+I've created an additional file `nemo_mask.nc` where ocean is 1 and land and deeper/unwanted parts of the domain are both set to 0. This is used by NEMO at runtime.
 
-Transfer back the two mask files in the `$DOMAIN` folder. NEMO strictly wants the variable in the mask to be called bdy_mask (rename it if it is not the case).
+Transfer back the two mask files in the `$DOMAIN` folder. NEMO strictly wants the variable in the mask to be called bdy_msk (rename it if it is not the case).
 
-`ncrename -v mask,bdy_mask nemo.mask.nc`
+`ncrename -v mask,bdy_msk nemo.mask.nc`
 
 
 ### 4) Prepare PyNEMO files
@@ -278,10 +278,10 @@ cp OUTPUT/coordinates.bdy.nc /work/n01/n01/$USER/UK500/INPUTS/OBC/.
 
 * if running with irregular boundaries check the `namelist_cfg` has:
 
-``
+```
     ln_mask_file   = .true.                 !  =T : read mask from file
     cn_mask_file   = 'nemo_mask.nc'                      !  name of mask file (if ln_mask_file=.TRUE.)
-``
+```
 
 If running with wetting & drying (read [here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/13.-Setting-up-wetting-&-drying) first): 
 * Go in the `RUN_DIRECTORIES/EXP_barotropicTide_WAD` and modify the `namelist_cfg` as above 
