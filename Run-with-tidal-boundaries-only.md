@@ -31,6 +31,7 @@ which are "mask=-1"::
   ncap2 -s 'where(mask>0) mask=1' tmp2.nc tmp3.nc  
   ncwa -a t tmp3.nc bdy_mask_bottom.nc
   rm -f tmp[123].nc
+  cp bdy_mask_bottom.nc bdy_mask.nc
 ```
 Then in python edit the boundary values only
 
