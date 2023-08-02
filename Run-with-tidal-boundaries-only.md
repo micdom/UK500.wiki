@@ -79,16 +79,14 @@ exit()
 
 ### 3) Masks for irregular boundaries domain
 
-To run with irregular boundaries NEMO needs a mask at runtime (specified in the namelist_cfg).
-
-NEMO strictly wants the variable in the mask to be called bdy_msk (rename it if it is not the case).  In the `$DOMAIN` folder:
+To run with irregular boundaries NEMO needs a mask at runtime (specified in the namelist_cfg). NEMO strictly wants the variable in the mask to be called bdy_msk (rename it if it is not the case).  In the `$DOMAIN` folder:
 
 `ncrename -v mask,bdy_msk bdy_mask.nc nemo_mask.nc`
 
 
-Transfer the `bdy_mask.nc` mask back to the livljobs server. 
+PyNEMO wants the deeper/unwanted areas with -1 (ocean is 1, land is 0, boundaries are -1). Transfer the `bdy_mask.nc` back to the livljobs server. 
 
-I've used MATLAB to modify `bdy_mask.nc` to mask the deeper/unwanted areas with -1 (ocean is 1, land is 0, boundaries are -1), as used by PyNEMO.
+I've used MATLAB to modify `bdy_mask.nc` to mask the deeper/unwanted areas with -1. Then transfer back into $DOMAIN.
 
 
 
