@@ -26,7 +26,7 @@ which are "mask=-1"::
   cd /work/n01/n01/$USER/UK500/BUILD_CFG/DOMAIN/
   module load nco
   rm -f bdy_mask.nc tmp[123].nc
-  ncks -v bottom_level domain_cfg_$REPO.nc tmp1.nc
+  ncks -v bottom_level domain_cfg_UK500_noWAD.nc tmp1.nc
   ncrename -h -v bottom_level,mask tmp1.nc tmp2.nc
   ncap2 -s 'where(mask>0) mask=1' tmp2.nc tmp3.nc  
   ncwa -a t tmp3.nc bdy_mask_bottom.nc
@@ -88,7 +88,7 @@ NEMO strictly wants the variable in the mask to be called bdy_msk (rename it if 
 
 Transfer the `bdy_mask.nc` mask back to the livljobs server. 
 
-I've used MATLAB to modify `bdy_mask.nc` to mask the deeper/unwanted areas with -1 (ocean is 1, land is 0, boundaries are -1). This is used by PyNEMO.
+I've used MATLAB to modify `bdy_mask.nc` to mask the deeper/unwanted areas with -1 (ocean is 1, land is 0, boundaries are -1), as used by PyNEMO.
 
 
 
