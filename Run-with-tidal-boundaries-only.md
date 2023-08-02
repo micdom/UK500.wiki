@@ -31,7 +31,7 @@ template from domain_cfg.nc and then modify as desired around the boundary.
   cp bdy_mask_bottom.nc bdy_mask.nc
 ```
 
-To run with irregular boundaries NEMO needs a mask at runtime (specified in the namelist_cfg). NEMO strictly wants the variable in the mask to be called bdy_msk (rename it if it is not the case).  In the `$DOMAIN` folder:
+To run with irregular boundaries NEMO needs a mask at runtime (specified in the namelist_cfg). NEMO strictly wants the variable in the mask to be called bdy_msk (rename it if it is not the case). Ocean is 1 and land and deeper/unwanted parts of the domain are both set to 0. In the `$DOMAIN` folder:
 
 `ncrename -v mask,bdy_msk bdy_mask.nc nemo_mask.nc`
 
