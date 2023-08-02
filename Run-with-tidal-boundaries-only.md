@@ -33,6 +33,14 @@ which are "mask=-1"::
   rm -f tmp[123].nc
   cp bdy_mask_bottom.nc bdy_mask.nc
 ```
+
+To run with irregular boundaries NEMO needs a mask at runtime (specified in the namelist_cfg). NEMO strictly wants the variable in the mask to be called bdy_msk (rename it if it is not the case).  In the `$DOMAIN` folder:
+
+`ncrename -v mask,bdy_msk bdy_mask.nc nemo_mask.nc`
+
+
+PyNEMO wants the boundaries and deeper/unwanted areas with -1 (ocean is 1, land is 0, boundaries are -1). 
+
 Then in python edit the boundary values only
 
 ``conda activate pynemo``
@@ -77,18 +85,9 @@ dset.close()
 exit()
 ```
 
-### 3) Masks for irregular boundaries domain
-
-To run with irregular boundaries NEMO needs a mask at runtime (specified in the namelist_cfg). NEMO strictly wants the variable in the mask to be called bdy_msk (rename it if it is not the case).  In the `$DOMAIN` folder:
-
-`ncrename -v mask,bdy_msk bdy_mask.nc nemo_mask.nc`
-
-
-PyNEMO wants the deeper/unwanted areas with -1 (ocean is 1, land is 0, boundaries are -1). Transfer the `bdy_mask.nc` back to the livljobs server. 
+For the masking of the deeper/unwantes areas. Transfer the `bdy_mask.nc` back to the livljobs server. 
 
 I've used MATLAB to modify `bdy_mask.nc` to mask the deeper/unwanted areas with -1. Then transfer back into $DOMAIN.
-
-
 
 
 ### 4) Prepare PyNEMO files
