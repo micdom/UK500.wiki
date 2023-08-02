@@ -24,10 +24,10 @@ template from domain_cfg.nc and then modify as desired around the boundary.
   module load nco
   rm -f bdy_mask.nc tmp[123].nc
   ncks -v bottom_level domain_cfg_UK500_noWAD.nc tmp1.nc
+  #ncks -v bottom_level domain_cfg_UK500.nc tmp1.nc
   ncrename -h -v bottom_level,mask tmp1.nc tmp2.nc
-  ncap2 -s 'where(mask>0) mask=1' tmp2.nc tmp3.nc  
-  ncwa -a t tmp3.nc bdy_mask_bottom.nc
-  rm -f tmp[123].nc
+  ncap2 -s 'where(mask>0) mask=1' tmp2.nc bdy_mask_bottom.nc  
+  rm -f tmp[12].nc
   cp bdy_mask_bottom.nc bdy_mask.nc
 ```
 
