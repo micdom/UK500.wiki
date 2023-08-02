@@ -25,11 +25,12 @@ which are "mask=-1"::
 ```
   cd /work/n01/n01/$USER/UK500/BUILD_CFG/DOMAIN/
   module load nco
-  rm -f bdy_mask.nc tmp[12].nc
-  ncks -v top_level domain_cfg_$REPO.nc tmp1.nc
-  ncrename -h -v top_level,mask tmp1.nc tmp2.nc
-  ncwa -a t tmp2.nc bdy_mask.nc
-  rm -f tmp[12].nc
+  rm -f bdy_mask.nc tmp[123].nc
+  ncks -v bottom_level domain_cfg_$REPO.nc tmp1.nc
+  ncrename -h -v bottom_level,mask tmp1.nc tmp2.nc
+  ncap2 -s 'where(mask>0) mask=1' tmp2.nc tmp3.nc  
+  ncwa -a t tmp3.nc bdy_mask_bottom.nc
+  rm -f tmp[123].nc
 ```
 Then in python edit the boundary values only
 
