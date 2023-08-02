@@ -19,9 +19,6 @@ PyNEMO looks for the interface between -1 and 1 to generate boundary forcings. G
 template from domain_cfg.nc and then modify as desired around the boundary.
 
 
-Make the entire boundary "land=0", except for the wet bits along the southern boundary
-which are "mask=-1"::
-
 ```
   cd /work/n01/n01/$USER/UK500/BUILD_CFG/DOMAIN/
   module load nco
