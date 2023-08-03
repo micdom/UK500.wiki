@@ -28,6 +28,7 @@ template from domain_cfg.nc and then modify as desired around the boundary.
   #ncrename -h -v top_level,mask tmp1.nc bdy_mask.nc
   ncrename -h -v bottom_level,mask tmp1.nc tmp2.nc
   ncap2 -s 'where(mask>0) mask=1' tmp2.nc bdy_mask.nc  
+  ncwa -a t bdy_mask.nc bdy_mask.nc
   rm -f tmp[12].nc
 ```
 
