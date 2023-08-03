@@ -27,9 +27,9 @@ template from domain_cfg.nc and then modify as desired around the boundary.
   #ncks -v top_level domain_cfg_UK500_noWAD.nc tmp1.nc
   #ncrename -h -v top_level,mask tmp1.nc bdy_mask.nc
   ncrename -h -v bottom_level,mask tmp1.nc tmp2.nc
-  ncap2 -s 'where(mask>0) mask=1' tmp2.nc bdy_mask.nc  
-  ncwa -a t bdy_mask.nc bdy_mask.nc
-  rm -f tmp[12].nc
+  ncap2 -s 'where(mask>0) mask=1' tmp2.nc tmp3.nc  
+  ncwa -a t tmp3.nc bdy_mask.nc
+  rm -f tmp[123].nc
 ```
 
 To run with irregular boundaries NEMO needs a mask at runtime (specified in the namelist_cfg). NEMO strictly wants the variable in the mask to be called bdy_msk (rename it if it is not the case). Ocean is 1 and land and deeper/unwanted parts of the domain are both set to 0. In the `$DOMAIN` folder:
