@@ -81,7 +81,7 @@ The AGRIF tools are now run on the serial queue, go to `SCRIPTS`:
 
 `sbatch submitagriftools_emodnet.slurm`
 
-### 4)**Make the domain configuration file**
+### 4) **Make the domain configuration file**
 
 Finally generate the ```domain_cfg.nc``` file using the `coordinates.nc`, `bathy_meter.nc`. This is done in the tools directory using ``make_domain_cfg.sh`` script in the SCRIPTS directory. The tools used are the DOMAINcfg and REBUILD_NEMO tools. The DOMAINcfg tool is submitted as a slurm job.
 
