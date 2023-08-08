@@ -38,9 +38,7 @@ To run with irregular boundaries NEMO needs a mask at runtime (specified in the 
 `ncrename -v mask,bdy_msk bdy_mask.nc nemo_mask.nc`
 
 
-PyNEMO wants the boundaries and deeper/unwanted areas with -1 (ocean is 1, land is 0, boundaries are -1). 
-
-Then in python edit the boundary values only
+For PyNEMO, in python edit the boundary values only
 
 ``conda activate pynemo``
 
