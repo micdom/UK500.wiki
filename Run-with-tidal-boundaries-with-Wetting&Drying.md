@@ -1,12 +1,4 @@
-If running with wetting & drying (read [here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/13.-Setting-up-wetting-&-drying) first): 
-* Go in the `RUN_DIRECTORIES/EXP_barotropicTide_WAD` and modify the `namelist_cfg` as above 
-* To run go in `SCRIPTS`
-```
-. ./run_barotropicTide_WAD.sh
-```
-
-
-### Re-compile modified NEMO tools: 
+1) ### Re-compile modified NEMO tools: 
 From the repository ([https://github.com/JMMP-Group/CO_AMM15](https://github.com/JMMP-Group/CO_AMM15)) I have copied the folder BUILD_CFG/domwad with the modified .f90 tools routine. It is saved in the $DOMAIN folder (NOTE: I have modified the routines because initially they were not compiling, my changes are included in the WAD branch and listed at the bottom of this page for clarity). 
 I have modified the make_tools.sh to add a copy of the modified routines before compiling the tools, in SCRIPTS run: 
 
@@ -14,12 +6,6 @@ I have modified the make_tools.sh to add a copy of the modified routines before 
 
 Then move into $DOMAIN, I have modified the namelist_cfg to include the changes specified here: [https://github.com/endaodea/DOMAINCFG_BASED_ON_36_NEMO/wiki](https://github.com/endaodea/DOMAINCFG_BASED_ON_36_NEMO/wiki), check the changes are there: 
 
-```
-  rn_sbot_min =  1.0e-5    !  minimum depth of s-bottom surface (>0) (m)
-  rn_sbot_max = 10000.0    !  maximum depth of s-bottom surface (= ocean depth) (>0) (m)
-  rn_hc       =   51.0   !  critical depth for transition to stretched coordinates
-  rn_rmax     =    0.1    !  maximum cut-off r-value allowed (0<r_max<1)
-```
 
 ```
 !-----------------------------------------------------------------------
