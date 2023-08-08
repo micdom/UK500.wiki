@@ -99,6 +99,12 @@ vi namelist_cfg
    ...
 ```
 
+The model is sigma coordinates only:
+
+```
+  rn_rmax     =    0.0    !  maximum cut-off r-value allowed (0<r_max<1)
+```
+
 When ready, run:
 ```
 cd SCRIPTS
