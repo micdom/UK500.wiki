@@ -330,9 +330,3 @@ cp OUTPUT/coordinates.bdy.nc /work/n01/n01/$USER/UK500/INPUTS/OBC/.
     cn_mask_file   = 'nemo_mask.nc'                      !  name of mask file (if ln_mask_file=.TRUE.)
 ```
 
-If running with wetting & drying (read [here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/13.-Setting-up-wetting-&-drying) first): 
-* Go in the `RUN_DIRECTORIES/EXP_barotropicTide_WAD` and modify the `namelist_cfg` as above 
-* To run go in `SCRIPTS`
-```
-. ./run_barotropicTide_WAD.sh
-```
