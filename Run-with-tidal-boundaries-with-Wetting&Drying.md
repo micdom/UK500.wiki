@@ -76,7 +76,7 @@ In the namelist I'm using the following parameters:
 /  
 ```
 
-### 4) My modifications to the code for the domain creation
+### My modifications to the code for the domain creation
 These modifications are already included in the WAD branch
 
 In domain.F90 I commented this 2 lines that were giving problems: 
