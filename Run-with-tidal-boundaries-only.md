@@ -11,7 +11,8 @@ instructions
 
 ### 2) Create a mask file
 
-The mask variable takes values (-1 mask, 1 wet/active domain, 0 land). Need to
+PyNEMO wants the boundaries and deeper/unwanted areas with -1 (ocean is 1, land is 0, boundaries are -1).
+ Need to
 only mask a single point around the edge since the rimwidth is considered to be
 part of the active domain.
 
