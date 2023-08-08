@@ -62,17 +62,18 @@ In the namelist I'm using the following parameters:
 !-----------------------------------------------------------------------
 &namwad        !   Wetting and drying                                   (default F)
 !-----------------------------------------------------------------------
-   ln_wd_il    = .false.   !  T/F activation of iterative   limiter
+   ln_wd_il    = .false.   !  T/F activation of iterative   limiter     
    ln_wd_dl    = .true.   !  T/F activation of directional limiter
    ln_wd_dl_bc = .true.   !  T/F Directional limiteer Baroclinic option
    ln_wd_dl_rmp = .true.  !  T/F Turn on directional limiter ramp
-   rn_wdmin0   =  0.3     !  depth at which WaD starts
-   rn_wdmin1   =  0.2      !  Minimum wet depth on dried cells
+   rn_wdmin0   =  0.9    !  depth at which WaD starts
+   rn_wdmin1   =  0.3      !  Minimum wet depth on dried cells
    rn_wdmin2   =  0.0001   !  Tolerance of min wet depth on dried cells
-   rn_wdld     =   2.5     !  Land elevation below which WaD is allowed
+   rn_wdld     =  25     !  Land elevation below which WaD is allowed
    nn_wdit     =   20      !  Max iterations for WaD limiter
-   rn_wd_sbcdep =  5.0     !  Depth at which to taper sbc fluxes
+   rn_wd_sbcdep =  5.0     !  Depth at which to taper sbc fluxes 
    rn_wd_sbcfra =  0.999   !  Fraction of SBC fluxes at taper depth (Must be <1)
+/  
 ```
 
 ### 4) My modifications to the code for the domain creation
