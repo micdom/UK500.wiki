@@ -1,4 +1,4 @@
-1) ### Re-compile modified NEMO tools: 
+### 1) Re-compile modified NEMO tools: 
 From the repository ([https://github.com/JMMP-Group/CO_AMM15](https://github.com/JMMP-Group/CO_AMM15)) I have copied the folder BUILD_CFG/domwad with the modified .f90 tools routine. It is saved in the $DOMAIN folder (NOTE: I have modified the routines because initially they were not compiling, my changes are included in the WAD branch and listed at the bottom of this page for clarity). 
 I have modified the make_tools.sh to add a copy of the modified routines before compiling the tools, in SCRIPTS run: 
 
@@ -45,10 +45,10 @@ Two new variables are added: rn_wd_ref_depth and ht_wd. The former is set in the
 
 
 
-2) ### Create tidal boundaries
+### 2) Create tidal boundaries
 Follow the steps [here](https://github.com/micdom/UK500/wiki/Run-with-tidal-boundaries-only) in this Wiki  
 
-3) ### Run the model
+### 3) Run the model
 
 In SCRIPTS run:
 
@@ -75,7 +75,7 @@ In the namelist I'm using the following parameters:
    rn_wd_sbcfra =  0.999   !  Fraction of SBC fluxes at taper depth (Must be <1)
 ```
 
-4) ### My modifications to the code for the domain creation
+### 4) My modifications to the code for the domain creation
 These modifications are already included in the WAD branch
 
 In domain.F90 I commented this 2 lines that were giving problems: 
