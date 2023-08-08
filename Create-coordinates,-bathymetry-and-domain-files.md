@@ -85,7 +85,7 @@ Scripts modified are:
 ` scripinterp_mod.F90.orig`
 ` scripshape.F90`
 
-The AGRIF tools are now run on the serial queue, go to `SCRIPTS`:
+The AGRIF tools are were run on the serial queue, from `SCRIPTS`:
 
 `sbatch submitagriftools_emodnet.slurm`
 
