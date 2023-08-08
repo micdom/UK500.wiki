@@ -49,14 +49,16 @@ I have downloaded the 6 EMODNET tiles covering the UK domain from the EMODNET we
 E5_MSL_2020.asc,D5_MSL_2020.asc, E4_MSL_2020.asc,D4_MSL_2020.asc, E3_MSL_2020.asc, D3_MSL_2020.asc
 
 I've stitched the tiles together using Matlab (there are 4 points of overlap in both directions in the tiles!), the bathymetry is negative at sea, positive on land, nan/9999 where undefined.
+
 I've interpolated the bathymetry using `griddedInterpolant` function. 
-The bathymetry has been smoothed with a Shapiro filter
+
+The bathymetry has been smoothed with a Shapiro filter.
+
 Land points >10 m (not many) have been lowered to 10 m.
 
 The land/sea mask is built from the EMODNET bathymetry: I have assigned NAN where EMODNET bathymetry has a missing values (i.e. land) and interpolated (bi-linear) (if one of the 4 values used for interpolation is nan then is land)*.
 
-Isolated wet cells, unconnected narrow channels and lakes have been removed using the `remove_lake` function available from the https://github.com/NOAA-EMC/gridgen
-software package, created for generating grids for WAVEWATCH III. 
+Isolated wet cells, unconnected narrow channels and lakes have been removed using the `remove_lake` function available from the https://github.com/NOAA-EMC/gridgen software package, created for generating grids for WAVEWATCH III. 
 
 I've saved the bathymetry in a netcdf (`bathy_meter9999.nc`) and transferred to ARCHER2:
 
