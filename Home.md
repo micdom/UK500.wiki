@@ -1,4 +1,5 @@
 Welcome to the UK500 wiki!
+
 **DOMAIN**
 * Cut-out of AMM15 domain
 * It has 2.5M sea points and 30 vertical sigma levels (rn_rmax=0) 
