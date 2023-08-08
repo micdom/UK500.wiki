@@ -1,4 +1,4 @@
-1) ### Re-compile modified NEMO tools: 
+ ### Re-compile modified NEMO tools: 
 From the repository ([https://github.com/JMMP-Group/CO_AMM15](https://github.com/JMMP-Group/CO_AMM15)) I have copied the folder BUILD_CFG/domwad with the modified .f90 tools routine. It is saved in the $DOMAIN folder (NOTE: I have modified the routines because initially they were not compiling, my changes are included in the WAD branch and listed at the bottom of this page for clarity). 
 I have modified the make_tools.sh to add a copy of the modified routines before compiling the tools, in SCRIPTS run: 
 
