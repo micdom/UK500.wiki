@@ -273,18 +273,48 @@ cp OUTPUT/coordinates.bdy.nc /work/n01/n01/$USER/UK500/INPUTS/OBC/.
 ```
 
 ```
-   clname(1)='M2'
-   clname(2)='S2'
-   clname(3)= 'N2'
-   clname(4)= 'O1'
-   clname(5)= 'K1'
-   clname(6)= 'K2'
-   clname(7)= 'L2'
-   clname(8)= 'NU2'
-   clname(9)= 'M4'
-   clname(10)= 'MS4'
-   clname(11)= 'Q1'
-   clname(12)= 'P1'
+!-----------------------------------------------------------------------
+&nam_tide      !   tide parameters                                      (default: OFF)
+!-----------------------------------------------------------------------
+   ln_tide     = .true.    ! Activate tides
+      ln_tide_pot   = .true.                !  use tidal potential forcing
+   ln_tide_ramp  = .true.               !  Use linear ramp for tides at startup
+   rdttideramp   =   3.                 !  ramp duration in days
+   dn_love_number = 0.69 !
+    clname(1)='SA'
+    clname(10)='Q1'
+    clname(11)='P1'
+    clname(12)='S1'
+    clname(13)='J1'
+    clname(14)='M2'
+    clname(15)='N2'
+    clname(16)='S2'
+    clname(17)='K2'
+    clname(18)='L2'
+    clname(19)='T2'
+    clname(2)='SSA'
+    clname(20)='R2'
+    clname(21)='MU2'
+    clname(22)='NU2'
+    clname(23)='2N2'
+    clname(24)='MKS2'
+    clname(25)='LA2'
+    clname(26)='EPS2'
+    clname(27)='M3'
+    clname(28)='M4'
+    clname(29)='M6'
+    clname(3)='MM'
+    clname(30)='M8'
+    clname(31)='N4'
+    clname(32)='S4'
+    clname(33)='MN4'
+    clname(34)='MS4'
+    clname(4)='MF'
+    clname(5)='MTM'
+    clname(6)='MSF'
+    clname(7)='MSQM'
+    clname(8)='K1'
+    clname(9)='O1'
 ```
 
 * Go in the `SCRIPTS` folder
