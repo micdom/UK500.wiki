@@ -244,8 +244,10 @@ to run it:
 ### 5) Make sure any output is where it is supposed to end up
 
 Rename and move files (names are not quite what will be expected `*grid_[UVT].nc`)
+
 ```
-for var in M2 S2 O1 K1 K2 N2 L2 NU2 M4 MS4 Q1 P1 S1 2N2 MU2 #edit the the constituents
+for var in  2N2 EPS2 J1 K1 K2 L2 LA2 M2 M3 M4 M6 M8 MF MKS2 MM MN4 MS4 MSF MSQM MTM MU2 N2 N4 NU2 O1 P1 Q1 R2 S1 S2 S4 SA SSA T2
+#M2 S2 O1 K1 K2 N2 L2 NU2 M4 MS4 Q1 P1 S1 2N2 MU2 #edit the the constituents
 do
  echo $var
         mv 'OUTPUT/UK500_FES14_bdytide_FES2014_'$var'_grd_U.nc' 'OUTPUT/UK500_FES14_bdytide_'$var'_grid_U.nc'
@@ -254,13 +256,12 @@ do
 
 
 done
-```
 
-```
 mkdir /work/n01/n01/$USER/UK500/INPUTS/TIDES/
 cp OUTPUT/UK500_FES14_bdy* /work/n01/n01/$USER/UK500/INPUTS/TIDES/.
 cp OUTPUT/coordinates.bdy.nc /work/n01/n01/$USER/UK500/INPUTS/OBC/.
 ```
+
 
 ### 6) Run tide only
 * Go in the `RUN_DIRECTORIES/EXP_barotropicTide` and modify start date & duration of the run and tidal constituents in `namelist_cfg`
