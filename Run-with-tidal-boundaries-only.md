@@ -148,27 +148,44 @@ To generate tidal boundaries select `ln_tide        = .true.` and uncomment the 
     nn_rimwidth    = 9                    !  width of the relaxation zone
 
 !------------------------------------------------------------------------------
-
-!------------------------------------------------------------------------------
 !  unstructured open boundaries tidal parameters
 !------------------------------------------------------------------------------
     ln_tide        = .true.              !  =T : produce bdy tidal conditions
     sn_tide_model  = 'FES2014'            !  Name of tidal model (FES2014|TPXO7p2)
-    clname(1)      = 'M2'                 !  constituent name
-    clname(2)      = 'S2'
-    clname(3)      = 'N2'
-    clname(4)      = 'O1'
-    clname(5)      = 'K1'
-    clname(6)      = 'K2'
-    clname(7)      = 'L2'
-    clname(8)      = 'NU2'
-    clname(9)      = 'M4'
-    clname(10)     = 'MS4'
-    clname(11)     = 'Q1'
-    clname(12)     = 'P1'
-    clname(13)     = 'S1'
-    clname(14)     = '2N2'
-    clname(15)     = 'MU2'
+    clname(1)='SA'
+    clname(2)='SSA'
+    clname(3)='MM'
+    clname(4)='MF'
+    clname(5)='MTM'
+    clname(6)='MSF'
+    clname(7)='MSQM'
+    clname(8)='K1'
+    clname(9)='O1'
+    clname(10)='Q1'
+    clname(11)='P1'
+    clname(12)='S1'
+    clname(13)='J1'
+    clname(14)='M2'
+    clname(15)='N2'
+    clname(16)='S2'
+    clname(17)='K2'
+    clname(18)='L2'
+    clname(19)='T2'
+    clname(20)='R2'
+    clname(21)='MU2'
+    clname(22)='NU2'
+    clname(23)='2N2'
+    clname(24)='MKS2'
+    clname(25)='LA2'
+    clname(26)='EPS2'
+    clname(27)='M3'
+    clname(28)='M4'
+    clname(29)='M6'
+    clname(30)='M8'
+    clname(31)='N4'
+    clname(32)='S4'
+    clname(33)='MN4'
+    clname(34)='MS4'
     ln_trans       = .true.                !  interpolate transport rather than velocities
 ```
 For NOC users FES2014 data are stored in `/work/n01/n01/shared/jelt/FES2014/` or are obtainable from [AVISO](http://www.aviso.altimetry.fr/en/data/products/auxiliary-products/global-tide-fes.html).
