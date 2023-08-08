@@ -56,7 +56,7 @@ I've saved the bathymetry in a netcdf (`bathy_meter9999.nc`) and transferred to 
 
 ``scp bathy_meter9999.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/UK500/BUILD_CFG/DOMAIN``
 
-On ARCHER2, In `$DOMAIN` I changed the bathy to positive at sea, negative on land, and -9999 where undefined.
+On ARCHER2, in `$DOMAIN` I changed the bathy to positive at sea, negative on land, and -9999 where undefined.
 
 ```
 module load load-epcc-module
