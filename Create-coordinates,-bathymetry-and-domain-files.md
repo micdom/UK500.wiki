@@ -1,4 +1,4 @@
-**Welcome to the UK500 wiki!**
+### 1) **Welcome to the UK500 wiki!**
 
 ```
 git clone https://github.com/micdom/UK500
@@ -12,7 +12,7 @@ cd SCRIPTS/
 cp /work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/coordinates_AMM15.nc ../DOWNLOADS/
 ```
 
-**Modify the grid domain**
+### 2) **Modify the grid domain**
 ```
 vi ../BUILD_CFG/DOMAIN/namelist.input_UK500
 ```
@@ -42,7 +42,7 @@ I changed the creation of the netcdf to NETCDF4 in
 but it does not seem to solve the segmentation fault in this case, so the hacked agrif_create_coordinates.f90 file is still needed.
 
 
-**Make the bathymetry file (matlab on local servers)**
+### 3) **Make the bathymetry file (matlab on local servers)**
 
 I have downloaded the 6 EMODNET tiles covering the UK domain from the EMODNET website, I've chosen the ascii file referenced to MSL (EMODNET does now the conversion from LAT to MSL):
 E5_MSL_2020.asc,D5_MSL_2020.asc, E4_MSL_2020.asc,D4_MSL_2020.asc, E3_MSL_2020.asc, D3_MSL_2020.asc
@@ -105,7 +105,7 @@ cd SCRIPTS
 ```
 For the UK500 domain this script runs the domain decomposition in parallel on 128 processors, the tiles are then rebuilt together to create `domain_cfg.nc`, last step is to copy it in  ``$DOMAIN``.
 
-**Run unforced**
+### 4) **Run unforced**
 
 In this experiment an unforced ocean is initialised from rest. It is initialised with constant density. Any velocities that are generated are the result of model errors. These can be either i) genuine code bugs (hopefully zero), or ii) numerical errors. This can be a useful check that things are working as expected.
 
