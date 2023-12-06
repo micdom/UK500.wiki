@@ -100,7 +100,7 @@ For NOC users, in `/work/n01/n01/micdom/CMEMS_AMM15` there are `CMEMS_subdomain_
 cd /work/n01/n01/$USER/UK500/BUILD_CFG/OPEN_BOUNDARIES
 ln -s /work/n01/n01/micdom/CMEMS_AMM15/CMEMS_subdomain_coordinates.nc CMEMS_subdomain_coordinates.nc
 ln -s /work/n01/n01/micdom/CMEMS_AMM15/CMEMS_subdomain_mask.nc CMEMS_subdomain_mask.nc
-ln -s ../DOMAIN/domain_cfg_SEVERN-SWOT.nc domain_cfg.nc
+ln -s ../DOMAIN/domain_cfg_UK500.nc domain_cfg.nc
 ln -s ../DOMAIN/bathy_meter.nc bathy_meter.nc
 ```
 
