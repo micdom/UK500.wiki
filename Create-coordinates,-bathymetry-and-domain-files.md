@@ -76,7 +76,7 @@ mv tmp.nc bathy_meter.nc
 NOTE: I've tried to use the AGRIF tools to produce the bathymetry, but without success. The bathymetry file was too big, AGRIF scripts can be run only in serial and it was exceeding the permitted time on ARCHER2. I did some changes to the AGRIF subroutines to be able to handle big netcdf files. 
 
 I've changed all the nf_create and nf90_create to generate NETCDF4.
-`/work/n01/n01/micdom/SEVERN-SWOT/BUILD_EXE/NEMO/4.0.6/tools/WEIGHTS/src`
+`/work/n01/n01/micdom/UK500/BUILD_EXE/NEMO/4.0.6/tools/WEIGHTS/src`
 Scripts modified are:
 ` scripinterp_mod.F90`
 ` scripgrid_mod.F90`
